@@ -16,7 +16,7 @@ function initWhatsAppDynamicMessage() {
 
     // Aquí puedes poner tu número real (código de país 52 para México + tus 10 dígitos)
     // Ejemplo: '525512345678'
-    const tuNumeroTelefono = "521234567890"; 
+    const tuNumeroTelefono = "525572238031"; 
 
     // Obtener la hora actual del dispositivo del cliente
     const horaActual = new Date().getHours();
