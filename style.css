@@ -1,0 +1,416 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN INICIAL
+   ========================================================================== */
+:root {
+    --bg-principal: #0f172a;   /* Azul oscuro profundo / Negro tech */
+    --bg-secundario: #1e293b;  /* Gris azulado para tarjetas y bloques */
+    --texto-principal: #f8fafc;/* Blanco suave para no cansar la vista */
+    --texto-mutado: #94a3b8;   /* Gris claro para subtítulos y descripciones */
+    --color-acento: #38bdf8;   /* Azul cian brillante para enlaces y detalles */
+    --color-hover: #0284c7;    /* Azul más oscuro para estados hover */
+    --color-whatsapp: #22c55e; /* Verde brillante de WhatsApp */
+    --fuente-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* Desplazamiento suave al usar el menú */
+}
+
+body {
+    font-family: var(--fuente-base);
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. COMPONENTES REUTILIZABLES (BOTONES)
+   ========================================================================== */
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-acento), #0284c7);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--texto-principal);
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid var(--texto-mutado);
+    display: inline-block;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--texto-principal);
+}
+
+/* ==========================================================================
+   3. BARRA DE NAVEGACIÓN
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: rgba(15, 23, 42, 0.9);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px); /* Efecto de vidrio esmerilado posterior */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.navbar .logo i {
+    color: var(--color-acento);
+}
+
+.navbar .logo span {
+    color: var(--color-acento);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links a {
+    color: var(--texto-principal);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--color-acento);
+}
+
+.nav-links .btn-nav {
+    background-color: rgba(56, 189, 248, 0.1);
+    color: var(--color-acento);
+    padding: 8px 16px;
+    border: 1px solid var(--color-acento);
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.nav-links .btn-nav:hover {
+    background-color: var(--color-acento);
+    color: #fff;
+}
+
+/* ==========================================================================
+   4. SECCIÓN HÉROE (INICIO)
+   ========================================================================== */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.15), transparent 45%);
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.badge {
+    background-color: rgba(56, 189, 248, 0.15);
+    color: var(--color-acento);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #fff, var(--texto-mutado));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--texto-mutado);
+    margin-bottom: 35px;
+}
+
+.hero-buttons * {
+    margin: 10px;
+}
+
+/* ==========================================================================
+   5. SECCIÓN DE BENEFICIOS
+   ========================================================================== */
+.beneficios {
+    padding: 80px 5%;
+    background-color: var(--bg-secundario);
+    text-align: center;
+}
+
+.beneficios h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: var(--bg-principal);
+    padding: 40px 30px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56, 189, 248, 0.2);
+}
+
+.icon-card {
+    font-size: 2.5rem;
+    color: var(--color-acento);
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: var(--texto-mutado);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   6. SECCIÓN DE SERVICIOS Y TABLA DE PRECIOS
+   ========================================================================== */
+.servicios {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.servicios h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--texto-mutado);
+    margin-bottom: 40px;
+}
+
+.tabla-contenedor {
+    max-width: 900px;
+    margin: 0 auto;
+    overflow-x: auto; /* Permite scroll horizontal en pantallas muy chicas */
+    background-color: var(--bg-secundario);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.tabla-precios {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabla-precios th, .tabla-precios td {
+    padding: 18px 24px;
+}
+
+.tabla-precios th {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: var(--color-acento);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+}
+
+.tabla-precios tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background-color 0.2s;
+}
+
+.tabla-precios tbody tr:last-child {
+    border-bottom: none;
+}
+
+.tabla-precios tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.precio {
+    font-weight: bold;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.precio.gratis {
+    color: #4ade80; /* Verde éxito */
+}
+
+.nota {
+    font-size: 0.75rem;
+    color: var(--texto-mutado);
+    display: block;
+    font-weight: normal;
+}
+
+/* ==========================================================================
+   7. SECCIÓN DE CONTACTO Y WHATSAPP
+   ========================================================================== */
+.contacto {
+    padding: 80px 5%;
+    background-color: var(--bg-secundario);
+}
+
+.contacto-box {
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.5), rgba(15, 23, 42, 0.5));
+    padding: 50px 40px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.contacto-box h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.contacto-box p {
+    color: var(--texto-mutado);
+    margin-bottom: 30px;
+}
+
+.btn-whatsapp {
+    background-color: var(--color-whatsapp);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+.btn-whatsapp:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 22px rgba(34, 197, 94, 0.5);
+}
+
+.atencion {
+    display: block;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: var(--texto-mutado);
+}
+
+.atencion i {
+    color: var(--color-acento);
+}
+
+/* ==========================================================================
+   8. FOOTER
+   ========================================================================== */
+footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 0.85rem;
+    color: var(--texto-mutado);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   9. DISEÑO RESPONSIVO (TELÉFONOS MÓVILES)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        padding-left: 0;
+    }
+
+    .nav-links li {
+        margin: 0 10px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .contacto-box {
+        padding: 30px 20px;
+    }
+
+    .btn-whatsapp {
+        width: 100%;
+        justify-content: center;
+        font-size: 1rem;
+    }
+}
